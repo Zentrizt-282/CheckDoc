@@ -160,6 +160,8 @@ adb install -r app\build\outputs\apk\debug\CheckDoc.apk
 
 Имя APK-файла `CheckDoc.apk` задано в `app/build.gradle.kts` для всех вариантов сборки (`debug` и `release`), поэтому старый `app-debug.apk` больше не создаётся.
 
+Готовый APK также прикреплён к релизу [CheckDoc 1.0.0](https://github.com/Zentrizt-282/CheckDoc/releases/tag/v1.0.0) на GitHub.
+
 ### Юнит-тесты
 
 ```powershell
