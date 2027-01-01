@@ -1,0 +1,986 @@
+/* CheckDoc offline document viewer styles */
+
+:root {
+    color-scheme: light dark;
+    --bg: #e7eaf1;
+    --paper: #ffffff;
+    --ink: #1b1f27;
+    --muted: #5a6478;
+    --line: #dde2ec;
+    --accent: #2457d6;
+    --accent-soft: #dce5ff;
+    --cell-bg: #ffffff;
+    --cell-head: #f1f4fa;
+    --tab-bg: #ffffff;
+    --tab-ink: #3b4559;
+    --tab-active: #2457d6;
+    --tab-active-ink: #ffffff;
+    --notice-bg: #fff4dc;
+    --notice-ink: #6b4600;
+    --status-bg: rgba(255, 255, 255, 0.92);
+    --status-ink: #3b4559;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+    --edit-bg: #ffffff;
+    --edit-ink: #1b1f27;
+    --edit-muted: #5a6478;
+    --edit-line: #c9d1e0;
+    --edit-field: #f1f4fa;
+    --edit-accent: #2457d6;
+    --edit-accent-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b0d12;
+        --ink: #e5e8f0;
+        --muted: #aeb7cb;
+        --line: #2d3545;
+        --accent: #b3c7ff;
+        --accent-soft: #1d3f98;
+        --cell-bg: #181c24;
+        --cell-head: #212632;
+        --tab-bg: #181c24;
+        --tab-ink: #c5cde0;
+        --tab-active: #b3c7ff;
+        --tab-active-ink: #0a2a6b;
+        --notice-bg: #2a2414;
+        --notice-ink: #f3d08a;
+        --status-bg: rgba(24, 28, 36, 0.94);
+        --status-ink: #e5e8f0;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        --edit-bg: #181c24;
+        --edit-ink: #e5e8f0;
+        --edit-muted: #aeb7cb;
+        --edit-line: #3a4458;
+        --edit-field: #10141b;
+        --edit-accent: #b3c7ff;
+        --edit-accent-ink: #0a2a6b;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Статус загрузки ---------- */
+
+.status {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: var(--bg);
+    text-align: center;
+}
+
+.spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.status-text {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.content {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 8px;
+}
+
+.notice {
+    margin: 10px 12px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--notice-bg);
+    color: var(--notice-ink);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+/* ---------- DOCX ---------- */
+
+.docx-host {
+    width: 100%;
+    min-height: 60vh;
+}
+
+/*
+ * Страница DOCX сохраняет исходный размер (A4 и т. п.) и поля документа, а к ширине
+ * экрана подгоняется целиком через zoom (см. fitDocxPages в viewer.js). Так переносы
+ * строк, выключка по ширине, обтекание рисунков и таблицы остаются как в исходнике.
+ */
+.docx-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 8px 24px !important;
+    background: transparent !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+.docx-wrapper > section.docx {
+    margin: 0 auto 14px !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #1b1f27 !important;
+    border-radius: 10px !important;
+    box-shadow: var(--shadow) !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    /* docx-preview включает hyphens: auto — из-за него в словах появляются лишние переносы. */
+    hyphens: manual !important;
+    -webkit-hyphens: manual !important;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.docx-wrapper > section.docx:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Размеры изображений (width/height в pt) задаёт docx-preview по данным документа — не переопределяем. */
+
+.docx-wrapper > section.docx table {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+.docx-wrapper > section.docx table td,
+.docx-wrapper > section.docx table th {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.docx-wrapper > section.docx p {
+    max-width: 100%;
+}
+
+/* Сноски/концевые сноски docx-preview */
+.docx-wrapper > section.docx .docx-footnotes,
+.docx-wrapper > section.docx .docx-endnotes {
+    font-size: 0.85em;
+}
+
+/* ---------- Текстовые документы (TXT, DOC, RTF, ODT) ---------- */
+
+.paper {
+    margin: 12px 10px 24px;
+    padding: 22px 18px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.plain-text {
+    margin: 0;
+    padding: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    tab-size: 4;
+    -moz-tab-size: 4;
+    font-family: Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1b1f27;
+}
+
+.doc-extra-title {
+    margin: 20px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5a6478;
+}
+
+.plain-text.doc-extra {
+    padding-top: 10px;
+    border-top: 1px solid #dde2ec;
+    font-size: 13.5px;
+    color: #3b4559;
+}
+
+.rtf-body {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1b1f27;
+}
+
+.rtf-body p {
+    margin: 0 0 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.rtf-body p:last-child {
+    margin-bottom: 0;
+}
+
+.odt-body {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1b1f27;
+}
+
+.odt-body p {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.odt-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.odt-body h1, .odt-body h2, .odt-body h3, .odt-body h4 {
+    margin: 0 0 12px;
+    line-height: 1.3;
+    color: #141925;
+}
+
+.odt-body h1 { font-size: 22px; }
+.odt-body h2 { font-size: 19px; }
+.odt-body h3 { font-size: 17px; }
+.odt-body h4 { font-size: 15.5px; }
+
+.odt-body ul, .odt-body ol {
+    margin: 0 0 10px;
+    padding-left: 22px;
+}
+
+.odt-body li {
+    margin-bottom: 4px;
+}
+
+.odt-body .odt-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 4px 0 14px;
+}
+
+.odt-body table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 60%;
+    font-size: 13.5px;
+}
+
+.odt-body td, .odt-body th {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.odt-body td p, .odt-body th p {
+    margin: 0 0 4px;
+}
+
+.odt-body td p:last-child, .odt-body th p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Таблицы (XLSX, XLS, XLSB, ODS, CSV) ---------- */
+
+.sheet-app {
+    width: 100%;
+}
+
+.sheet-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    padding: 10px 10px 9px;
+    overflow-x: auto;
+    background: var(--bg);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sheet-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.sheet-tab {
+    flex: 0 0 auto;
+    max-width: 220px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tab-bg);
+    color: var(--tab-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.sheet-tab.active {
+    background: var(--tab-active);
+    border-color: var(--tab-active);
+    color: var(--tab-active-ink);
+}
+
+.sheet-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sheet-notice {
+    margin-top: 2px;
+}
+
+.sheet-scroll {
+    margin: 8px 8px 26px;
+    background: var(--cell-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-shadow: var(--shadow);
+    -webkit-overflow-scrolling: touch;
+}
+
+.sheet-table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--cell-bg);
+}
+
+.sheet-table td {
+    min-width: 68px;
+    max-width: 300px;
+    padding: 8px 10px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.sheet-table tr:last-child td {
+    border-bottom: none;
+}
+
+.sheet-table td:last-child {
+    border-right: none;
+}
+
+.sheet-table td:empty::after {
+    content: "\00a0";
+}
+
+.sheet-empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------- Презентации (PPTX, PPTM, PPT) ---------- */
+
+.slides {
+    padding: 12px 10px 28px;
+}
+
+.slide {
+    margin: 0 0 16px;
+}
+
+.slide-frame {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.slide-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.slide-caption {
+    margin-top: 6px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- DOC (Word 97–2003): форматированный HTML ---------- */
+
+.doc-legacy-host {
+    margin: 12px 10px 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.doc-legacy-host .msdoc-root {
+    max-width: 100%;
+    padding: 22px 18px !important;
+    background: #ffffff !important;
+    color: #1b1f27 !important;
+    font-family: Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif !important;
+    overflow-x: auto;
+}
+
+.doc-legacy-host .msdoc-root img,
+.doc-legacy-host .msdoc-root svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.doc-legacy-host .msdoc-root table {
+    max-width: 100%;
+}
+
+/* ---------- RTF: таблицы и рисунки ---------- */
+
+.rtf-body .rtf-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0 12px;
+    font-size: 14px;
+}
+
+.rtf-body .rtf-table td {
+    border: 1px solid #c9d1e0;
+    padding: 6px 8px;
+    vertical-align: top;
+    color: #1b1f27;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.rtf-body .rtf-table p {
+    margin: 0 0 4px;
+}
+
+.rtf-body .rtf-table p:last-child {
+    margin-bottom: 0;
+}
+
+.rtf-body .rtf-image {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    margin: 4px 0;
+}
+
+/* ---------- ODP: слайды OpenDocument ---------- */
+
+.odp-slides .odf-viewer,
+.odp-slides .odf-shell {
+    display: block;
+}
+
+.odp-slides .odp-slide {
+    margin: 0 0 8px;
+    border-radius: 10px;
+    background: #ffffff !important;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.odp-slides .slide-caption {
+    margin: 0 0 16px;
+}
+
+/* ---------- PDF с паролем: pdf.js в WebView ---------- */
+
+.pdf-pages {
+    padding: 10px 10px 28px;
+}
+
+.pdf-meta {
+    margin: 0 0 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.pdf-pages .pdf-page {
+    margin: 0 0 14px;
+}
+
+.pdf-frame {
+    background: #ffffff;
+}
+
+.pdf-frame .pdf-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pdf-gate {
+    margin: 16px 10px;
+    color: #1b1f27;
+}
+
+.pdf-gate-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #141925;
+}
+
+.pdf-gate-text {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5a6478;
+}
+
+.pdf-gate-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pdf-gate-input {
+    flex: 1 1 160px;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #c9d1e0;
+    border-radius: 12px;
+    background: #f1f4fa;
+    color: #1b1f27;
+    font: inherit;
+    font-size: 16px;
+}
+
+.pdf-gate-input:focus {
+    outline: 2px solid #2457d6;
+    outline-offset: 1px;
+}
+
+.pdf-gate-button {
+    flex: 0 0 auto;
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 12px;
+    background: #2457d6;
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pdf-gate-button:active {
+    opacity: 0.85;
+}
+
+.pdf-gate-error {
+    margin-top: 10px;
+    color: #c62828;
+    font-size: 13.5px;
+}
+
+/* ---------- Большие таблицы: виртуализированная прокрутка ---------- */
+
+.sheet-table.sheet-virtual {
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    min-width: 0;
+}
+
+.sheet-table.sheet-virtual td {
+    height: 30px;
+    min-width: 0;
+    max-width: none;
+    padding: 0 10px;
+    line-height: 29px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+    word-break: normal;
+    vertical-align: middle;
+}
+
+.sheet-table.sheet-virtual tr.sheet-row td {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.sheet-table.sheet-virtual td.sheet-gap {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.sheet-table.sheet-virtual tr.sheet-spacer td {
+    padding: 0;
+    border: none;
+    background: transparent;
+    line-height: 0;
+    font-size: 0;
+}
+
+.sheet-table.sheet-virtual td:empty::after {
+    content: none;
+}
+
+/* ---------- Редактирование документов (этап 12) ---------- */
+
+.edit-top {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+}
+
+.edit-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    background: var(--edit-bg);
+    color: var(--edit-ink);
+    border-bottom: 1px solid var(--edit-line);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+
+.edit-bar-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.edit-bar-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.edit-bar-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--edit-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.edit-bar-actions {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.edit-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.edit-btn-cancel {
+    border: 1px solid var(--edit-line);
+    background: var(--edit-field);
+    color: var(--edit-ink);
+}
+
+.edit-btn-save {
+    border: none;
+    background: var(--edit-accent);
+    color: var(--edit-accent-ink);
+}
+
+.edit-btn:focus-visible {
+    outline: 2px solid var(--edit-accent);
+    outline-offset: 2px;
+}
+
+.edit-error {
+    padding: 8px 14px;
+    background: #fdecea;
+    color: #b3261e;
+    font-size: 13px;
+    line-height: 1.4;
+    border-bottom: 1px solid #f5c2bd;
+}
+
+@media (prefers-color-scheme: dark) {
+    .edit-error {
+        background: #3a1d1b;
+        color: #ffb4ab;
+        border-bottom-color: #5c2b27;
+    }
+}
+
+.edit-flash {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 120;
+    max-width: 88%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(27, 31, 39, 0.94);
+    color: #ffffff;
+    font-size: 13.5px;
+    line-height: 1.4;
+    text-align: center;
+    transform: translateX(-50%);
+    box-shadow: var(--shadow);
+}
+
+body.editing .sheet-tabs {
+    top: var(--edit-bar-height, 0px);
+}
+
+.edit-paper {
+    margin-top: 12px;
+    background: var(--edit-bg);
+    color: var(--edit-ink);
+}
+
+.edit-hint {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--edit-muted);
+}
+
+.edit-textarea {
+    display: block;
+    width: 100%;
+    min-height: 56vh;
+    padding: 10px 12px;
+    border: 1px solid var(--edit-line);
+    border-radius: 10px;
+    background: var(--edit-field);
+    color: var(--edit-ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    tab-size: 4;
+}
+
+.edit-paras {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-para {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.edit-para-num {
+    flex: 0 0 28px;
+    padding-top: 10px;
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--edit-muted);
+    user-select: none;
+}
+
+.edit-para-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--edit-line);
+    border-radius: 10px;
+    background: var(--edit-field);
+    color: var(--edit-ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.45;
+    resize: none;
+    overflow-y: auto;
+}
+
+.edit-textarea:focus,
+.edit-para-input:focus,
+.cell-editor-input:focus {
+    outline: 2px solid var(--edit-accent);
+    outline-offset: 1px;
+}
+
+/* Ячейки в режиме правки */
+.sheet-notice.sheet-edit-notice {
+    margin-top: 10px;
+}
+
+.sheet-table.sheet-virtual td.sheet-editable {
+    cursor: pointer;
+}
+
+.sheet-table.sheet-virtual td.sheet-editable:active {
+    background: var(--accent-soft);
+}
+
+.cell-editor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--edit-bg);
+    color: var(--edit-ink);
+    border-top: 1px solid var(--edit-line);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.cell-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cell-editor-title {
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cell-editor-close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--edit-field);
+    color: var(--edit-ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.cell-editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cell-editor-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--edit-line);
+    border-radius: 10px;
+    background: var(--edit-field);
+    color: var(--edit-ink);
+    font: inherit;
+    font-size: 16px;
+}
+
+.cell-editor-input[readonly] {
+    color: var(--edit-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+}
+
+.cell-editor-note {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--edit-muted);
+}
+
+.cell-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Узкие экраны: чуть меньше отступы у «бумажных» документов */
+@media (max-width: 360px) {
+    .paper {
+        margin: 10px 8px 20px;
+        padding: 18px 14px;
+    }
+
+    .docx-wrapper {
+        padding: 10px 8px 22px !important;
+    }
+
+    .docx-wrapper > section.docx {
+        padding: 20px 14px !important;
+    }
+}

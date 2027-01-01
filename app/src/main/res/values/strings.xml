@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CheckDoc</string>
+    <string name="home_subtitle">Просмотр документов</string>
+    <string name="about_formats">Поддерживаемые форматы</string>
+    <string name="search_hint">Поиск по названию</string>
+    <string name="recent">Недавние</string>
+
+    <string name="empty_title">Документы всегда под рукой</string>
+    <string name="empty_message">Откройте PDF, Word, Excel, PowerPoint или другой файл — он появится здесь и будет доступен без интернета.</string>
+    <string name="open_document">Открыть документ</string>
+    <string name="supported_formats_short">PDF · DOCX · XLSX · PPTX · DOC · XLS · PPT\nCSV · TXT · RTF · ODT · ODS · ODP</string>
+
+    <string name="doc_item_accessibility">%1$s, %2$s, %3$s</string>
+    <string name="doc_actions">Действия с документом</string>
+    <string name="action_open_external">Открыть в другом приложении</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_delete">Удалить</string>
+
+    <string name="edit_not_ready">Дождитесь загрузки документа</string>
+    <string name="edit_protected">Документ защищён паролем: редактирование недоступно</string>
+    <string name="edit_too_large">Файл слишком большой для редактирования на этом устройстве</string>
+    <string name="edit_unavailable">Этот формат нельзя изменить</string>
+    <string name="edit_saved">Изменения сохранены в CheckDoc</string>
+    <string name="edit_save_failed">Не удалось сохранить изменения</string>
+    <string name="open_in_another_app">Открыть в другом приложении</string>
+    <string name="no_app_to_open">Не найдено приложение для открытия этого файла</string>
+    <string name="picker_error">Не удалось открыть системный выбор файлов</string>
+
+    <string name="delete_dialog_title">Удалить документ?</string>
+    <string name="delete_dialog_message">«%1$s» будет удалён из списка и из памяти приложения. Исходный файл на устройстве не изменится.</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+
+    <string name="search_empty_title">Ничего не найдено</string>
+    <string name="search_empty_message">Попробуйте изменить запрос</string>
+
+    <string name="info_title">Поддерживаемые форматы</string>
+    <string name="info_message">PDF — постраничный просмотр с масштабированием; файлы, защищённые паролем, открываются после ввода пароля.\n\nWord: DOCX, DOCM, DOC — с форматированием, таблицами и изображениями.\n\nExcel: XLSX, XLSM, XLSB, XLS, ODS, CSV — полные листы с переключением листов и прокруткой.\n\nPowerPoint: PPTX, PPTM, PPT и ODP — слайды с текстом, списками, таблицами, картинками и базовым оформлением (без анимации и видео).\n\nДругие: TXT, RTF, ODT — текст, таблицы и изображения.\n\nРедактирование (кнопка «Изменить»): простые поправки текста в TXT, CSV, DOCX и ODT, а также значений ячеек в XLSX, XLS и ODS. Правки сохраняются в копию документа внутри CheckDoc; исходный файл на устройстве не меняется. Документы с паролем не редактируются.\n\nРедкие форматы и файлы с нестандартной защитой можно открыть в другом приложении.</string>
+    <string name="close">Понятно</string>
+
+    <string name="back">Назад</string>
+    <string name="viewer_loader_error_title">Не удалось загрузить просмотрщик</string>
+    <string name="viewer_error_title">Не удалось открыть документ</string>
+    <string name="viewer_error_message">Файл повреждён или имеет неподдерживаемый формат. Попробуйте открыть его в другом приложении.</string>
+    <string name="viewer_timeout_message">Превышено время подготовки документа. Попробуйте открыть его в другом приложении.</string>
+    <string name="viewer_unsupported_title">Просмотр недоступен</string>
+    <string name="viewer_unsupported_message">Встроенный просмотр формата %1$s пока не поддерживается. Откройте файл в другом приложении.</string>
+
+    <string name="pdf_error_title">Не удалось открыть PDF</string>
+    <string name="pdf_error_message">Файл повреждён или имеет неподдерживаемую защиту.</string>
+    <string name="page_of">%1$d / %2$d</string>
+</resources>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+    <meta name="color-scheme" content="light dark">
+    <title>CheckDoc — просмотр документа</title>
+    <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="status" class="status" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <div id="statusText" class="status-text">Открываем документ…</div>
+</div>
+<main id="content" class="content" hidden></main>
+
+<!-- Локальные офлайн-движки. Никаких сетевых запросов: всё работает из assets приложения. -->
+<script src="libs/jszip.min.js"></script>
+<script src="libs/docx-preview.min.js"></script>
+<script src="libs/xlsx.full.min.js"></script>
+<script src="libs/pdf.min.js"></script>
+<script src="libs/web-ppt.browser.js"></script>
+<script src="libs/doc-render.browser.js"></script>
+<script src="libs/odp.browser.js"></script>
+<script src="libs/officecrypto.browser.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

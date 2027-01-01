@@ -1,0 +1,38 @@
+<!-- Иконка CheckDoc: плоский белый лист с карандашом; фон — однотонный launcher_background -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- лист с вырезанным верхним правым уголком -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M35,27H53L65,39V74A6,6 0 0 1 59,80H35A6,6 0 0 1 29,74V33A6,6 0 0 1 35,27Z" />
+    <!-- загнутый уголок -->
+    <path
+        android:fillColor="#FFBFD4FF"
+        android:pathData="M53,27L65,39H58A5,5 0 0 1 53,34Z" />
+    <!-- строки текста -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M38.5,47H51.5M38.5,57H57.5M38.5,67H48.5"
+        android:strokeColor="#FFBFD4FF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <!-- карандаш: синий контур-вырез, затем острие, корпус и ластик -->
+    <path
+        android:fillColor="#FF2457D6"
+        android:pathData="M58,86L61.47,76.03L74.86,62.64L78.75,58.75L85.25,65.25L81.36,69.14L67.97,82.53Z"
+        android:strokeColor="#FF2457D6"
+        android:strokeWidth="4.5"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFBFD4FF"
+        android:pathData="M58,86L61.47,76.03L67.97,82.53Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M61.47,76.03L74.86,62.64L81.36,69.14L67.97,82.53Z" />
+    <path
+        android:fillColor="#FFBFD4FF"
+        android:pathData="M74.86,62.64L78.75,58.75L85.25,65.25L81.36,69.14Z" />
+</vector>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тёмная тема Material 3 -->
+    <color name="md_primary">#B3C7FF</color>
+    <color name="md_on_primary">#0A2A6B</color>
+    <color name="md_primary_container">#1D3F98</color>
+    <color name="md_on_primary_container">#DCE5FF</color>
+    <color name="md_secondary">#B8C2DA</color>
+    <color name="md_on_secondary">#262F42</color>
+    <color name="md_secondary_container">#3B4559</color>
+    <color name="md_on_secondary_container">#DCE2F5</color>
+
+    <color name="md_surface">#101319</color>
+    <color name="md_on_surface">#E5E8F0</color>
+    <color name="md_surface_variant">#232936</color>
+    <color name="md_on_surface_variant">#AEB7CB</color>
+    <color name="md_outline">#7B869E</color>
+    <color name="md_outline_variant">#2D3545</color>
+
+    <color name="md_surface_container">#181C24</color>
+    <color name="md_surface_container_low">#141821</color>
+    <color name="md_surface_container_high">#212632</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+
+    <color name="viewer_background">#0B0D12</color>
+</resources>
